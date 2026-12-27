@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Tinysheet demo</title>
+<meta name="claude:search" content="A tool that turns a messy spreadsheet into clean JSON in the browser. Drop in a CSV or Excel file, see every row labelled as title, header, group, data, total or note, correct a label, and copy the JSON. Black and white layout with a yellow header row, plus accuracy bars against other tools. Also known as a CSV cleaner or table structure detector.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#1a1a19);--ink:light-dark(#111,#f2f2ee);--plane:light-dark(#d8d8d4,#383836);--soft:light-dark(#efefec,#262625);--mute:light-dark(#5b5b57,#a9a9a3);--hi:#ffe600;--bad:light-dark(#b3261e,#ff9a8f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 'Hanken Grotesk',system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-weight:500;line-height:1.08;margin:0;text-wrap:balance}h1{font-size:clamp(32px,4vw,44px)}h2{font-size:clamp(24px,3vw,32px)}
+p{margin:0;max-width:66ch}button,select,textarea{font:inherit;color:inherit}
+.band{padding:clamp(24px,3.5vw,52px) max(4vw,16px)}.in{max-width:1240px;margin:auto}
+button,.file{min-height:44px;padding:0 16px;text-decoration:none;color:inherit;border:1px solid var(--ink);background:none;border-radius:0;cursor:pointer;display:inline-flex;align-items:center;font-weight:500}
+button[aria-pressed=true],.main{background:var(--ink);color:var(--bg)!important}:focus-visible,.file:focus-within{outline:3px solid var(--hi);outline-offset:2px;box-shadow:0 0 0 2px var(--ink)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+header .in{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px 40px;align-items:end}header p{color:var(--mute);margin-top:10px}
+.bar{display:flex;flex-wrap:wrap;gap:8px}.file input{position:absolute;opacity:0;width:1px;height:1px}
+@media(max-width:800px){header .in{grid-template-columns:minmax(0,1fr)}}
+</style>
+<header class="band" style="padding-bottom:20px"><div class="in"><div><h1>Messy spreadsheet in, clean JSON out</h1>
+<p>A <b>133 KB</b> model labels every row, and plain code builds the JSON. It all runs in this page, so your file is never uploaded.</p></div>
+<div class="bar"><label class="file main">Open CSV or Excel<input type="file" id="file" accept=".csv,.tsv,.txt,.xlsx,.xls,.xlsm"></label><a class="file" href="https://github.com/faisalaqureshi/tinysheet">GitHub</a><button id="pasteBtn" aria-expanded="false" aria-controls="paste">Paste a table</button></div></div></header>
+<style>
+#tool{padding-top:0}.samples{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:14px;color:var(--mute)}
+#paste{margin-bottom:14px;display:grid;gap:8px}#paste[hidden]{display:none}textarea{width:100%;height:150px;padding:12px;border:1px solid var(--ink);background:var(--bg);font-size:16px;border-radius:0}
+.two{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:0;border:1px solid var(--ink)}
+.pane{height:min(620px,76vh);display:flex;flex-direction:column}.pane+.pane{border-left:1px solid var(--ink);background:var(--soft)}
+.pane>div:first-child{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:6px 6px 6px 14px;min-height:56px;border-bottom:1px solid var(--ink)}
+.scroll{overflow:auto;flex:1}#grid{border-collapse:collapse;font-size:14px;min-width:100%}#grid td{padding:5px 10px;border-bottom:1px solid var(--plane);white-space:nowrap;max-width:260px;overflow:hidden;text-overflow:ellipsis}
+#grid td:first-child{padding:0;width:94px;border-right:1px solid var(--ink)}#grid select{border:0;background:none;width:94px;height:34px;padding:0 6px;font-size:14px;cursor:pointer}#grid option{background:var(--bg);color:var(--ink)}
+.l1{background:var(--hi);color:#111;font-weight:600}.l0{font-weight:600;font-size:15px}.l2{background:var(--plane);font-weight:600}.l4{background:var(--soft);font-weight:600}.l5{color:var(--mute);font-style:italic}.l0 td,.l5 td{overflow:visible!important}
+.err{color:var(--bad);font-weight:600;text-decoration:underline wavy;text-underline-offset:4px}.unsure td:first-child{box-shadow:inset 4px 0 var(--bad)}
+#json{margin:0;padding:14px;font:13px/1.55 ui-monospace,Menlo,Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere}
+#say{padding:14px 0 0;max-width:none}#issues{margin:6px 0 0;padding-left:20px}
+@media(max-width:800px){.two{grid-template-columns:minmax(0,1fr)}.pane{height:440px}.pane+.pane{border-left:0;border-top:1px solid var(--ink)}}
+</style>
+<main class="band" id="tool"><div class="in">
+<div class="samples"><span>Made-up examples:</span><span class="bar" id="samples"></span></div>
+<div id="paste" hidden><label for="text">Paste cells from a spreadsheet, or CSV text</label><textarea id="text" spellcheck="false"></textarea><div><button class="main" id="go">Convert</button></div></div>
+<div class="two"><section class="pane"><div><b id="name"></b><select id="sheet" aria-label="Sheet" hidden></select></div><div class="scroll" tabindex="0" aria-label="Spreadsheet with row labels"><table id="grid"></table></div></section>
+<section class="pane"><div><b>JSON</b><button id="copy">Copy</button></div><div class="scroll" tabindex="0" aria-label="JSON output"><pre id="json"></pre></div></section></div>
+<p id="say" role="status"></p><ul id="issues"></ul>
+</div></main>
+<style>
+#bench{background:var(--soft)}#bench h2+p{margin:10px 0 28px;color:var(--mute)}.sets{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:32px 48px}
+h3{font-size:18px;font-weight:600;margin:0 0 2px}.sets p{font-size:14px;color:var(--mute);margin-bottom:12px}.b{display:grid;grid-template-columns:104px minmax(0,1fr) 48px;gap:10px;align-items:center;margin:6px 0;font-size:15px}
+.b i{display:block;height:20px;background:var(--mute)}.b.me i{background:var(--hi);outline:1px solid var(--ink)}.b.me{font-weight:600}.b span:last-child{text-align:right;font-variant-numeric:tabular-nums}
+#limits{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:20px 48px}#limits ul{margin:0;padding-left:20px;max-width:70ch}#limits li{margin-bottom:10px}@media(max-width:800px){#limits{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="bench"><div class="in"><h2>How it scores on public benchmarks</h2><p id="bnote"></p><div class="sets" id="sets"></div></div></section>
+<section class="band"><div class="in" id="limits"><h2>Where it still slips</h2><ul id="slips"></ul></div></section>
+<script src="tinysheet.js"></script><script src="results.js"></script>
+<script>{
+const $=i=>document.getElementById(i),T=TinySheet,esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+
+const S={
+'Sales report':`Northwind Outdoor Co.,,,,,
+Regional Sales Summary,,,,,
+Run date: 01/15/2026,,,,,
+,,,,,
+,,Q3 2025,,Q4 2025,
+Store,Opened,Units,Revenue,Units,Revenue
+East,,,,,
+Boston,03/14/2018,"1,204","$48,160.00","1,390","$55,600.00"
+Albany,11/02/2020,860,"$34,400.00",n/a,"$36,120.00"
+Hartford,06/21/2019,715,"$28,600.00",742,"$29,680.00"
+Subtotal,,"2,779","$111,160.00","2,132","$121,400.00"
+West,,,,,
+Portland,sometime in 2017,"1,530","$61,200.00","1,644","$65,760.00"
+Boise,09/08/2021,498,"$19,920.00",twelve,"$21,400.00"
+Subtotal,,"2,028","$81,120.00","1,644","$87,160.00"
+Grand Total,,"4,807","$192,280.00","3,776","$208,560.00"
+,,,,,
+Note: Albany Q4 units were not reported.,,,,,
+Source: point-of-sale export,,,,,`,
+'Payroll register':`PAYROLL REGISTER\t\t\t\t\t\t
+Company: Harbor Lane Bakery\t\t\t\t\t\t
+Pay period: 11/01/2025 to 11/15/2025\t\t\t\t\t\t
+\t\t\t\t\t\t
+Emp ID\tEmployee Name\tHire Date\tHours\tRate\tGross Pay\tDirect Deposit
+00412\tOkafor, Dana\t2019-04-22\t80\t$31.50\t$2,520.00\tYes
+00418\tLindqvist, Per\t2021-09-13\t76.5\t$24.00\t$1,836.00\tYes
+00431\tMarsh, Tamika\t2022-02-28\t80\t$27.25\t$2,180.00\tNo
+00440\tReyes, Joaquin\t2023-13-05\t64\t$22.00\t$1,408.00\tYes
+00452\tAbbott, Wren\t2024-06-17\tforty\t$21.50\t$860.00\tYes
+TOTAL\t\t\t300.5\t\t$8,804.00\t
+\t\t\t\t\t\t
+* Rates exclude shift differential\t\t\t\t\t\t`,
+'Lab results':`Sample log;;;;
+;;;;
+Sample;Collected;pH;Moisture;Flag
+S-101;2025-03-02;6.8;12.4%;ok
+S-102;2025-03-02;7.1;11.9%;ok
+S-103;2025-03-03;neutral;13.0%;recheck
+S-104;2025-03-04;6.5;12.2%;ok
+S-105;2025-03-05;6.9;--;ok
+Average;;6.8;12.4%;
+;;;;
+1 Moisture by oven-dry method;;;;`};
+let G=[],Y=[],P=[],J={},sheets=null,nm='';
+function build(){J=T.convert(G,Y);show()}
+function open_(g,n){while(g.length&&!g[g.length-1].some(c=>c.trim()))g.pop();G=g;nm=n;const r=T.label(g);Y=r.y;P=r.p;$('name').textContent=n;build()}
+function show(){
+ const bad=new Set(),w=Math.min(40,G.reduce((m,r)=>Math.max(m,r.length),0));for(const t of J.tables)for(const x of t.issues)bad.add(x.row+'|'+x.value);
+ const N=Math.min(G.length,250);let h='';
+ for(let i=0;i<N;i++){const y=Y[i],r=G[i];let c='';
+  if(y===0||y===5){const k=Math.max(0,r.findIndex(x=>x.trim()));c=`<td colspan="${w}">${esc(r.slice(k).filter(x=>x.trim()).join('   '))}</td>`}
+  else for(let j=0;j<w;j++){const v=(r[j]||'').replace(/\s+/g,' ').trim();c+=`<td${bad.has(i+1+'|'+v)&&y===3&&v?' class="err"':''} title="${esc(v)}">${esc(v)}</td>`}
+  h+=`<tr class="l${y}${y>=0&&P[i]<.6?' unsure':''}"><td>${y<0?'':`<select data-i="${i}" aria-label="Label for row ${i+1}">${T.LABELS.map((l,k)=>`<option value="${k}"${k===y?' selected':''}>${l}</option>`).join('')}</select>`}</td>${c}</tr>`}
+ $('grid').innerHTML=h;
+ const s=JSON.stringify(J,null,2);$('json').textContent=s.length>30000?s.slice(0,30000)+'\n… preview ends here. Copy gives you all of it.':s;
+ const rows=J.tables.reduce((a,t)=>a+t.rows.length,0),iss=J.tables.flatMap(t=>t.issues),un=Y.filter((y,i)=>y>=0&&P[i]<.6).length;
+ $('say').textContent=`${rows} record${rows===1?'':'s'} in ${J.tables.length} table${J.tables.length===1?'':'s'}. ${iss.length?iss.length+(iss.length===1?' value does':' values do')+' not match the rest of the column, listed below.':'Every value matches its column type.'}${un?` ${un} row${un===1?' is':'s are'} marked in red as uncertain.`:''}${G.length>N?` Showing the first ${N} of ${G.length} rows.`:''} Change any label to correct it.`;
+ $('issues').innerHTML=iss.slice(0,8).map(x=>`<li>Row ${x.row}, ${esc(x.column)}: “${esc(x.value)}”, ${esc(x.problem)}</li>`).join('')+(iss.length>8?`<li>and ${iss.length-8} more in the JSON</li>`:'')}
+$('grid').addEventListener('change',e=>{const i=+e.target.dataset.i;Y[i]=+e.target.value;P[i]=1;build();$('grid').querySelector(`[data-i="${i}"]`)?.focus()});
+function sample(k){sheets=null;$('sheet').hidden=true;for(const b of $('samples').children)b.setAttribute('aria-pressed',b.textContent===k);if(k)open_(T.toGrid(S[k]),k)}
+$('samples').innerHTML=Object.keys(S).map((k,i)=>`<button id="s${i}">${k}</button>`).join('');$('samples').addEventListener('click',e=>{if(e.target.id)sample(e.target.textContent)});
+$('pasteBtn').onclick=()=>{const p=$('paste');p.hidden=!p.hidden;$('pasteBtn').setAttribute('aria-expanded',!p.hidden);if(!p.hidden)$('text').focus()};
+$('go').onclick=()=>{const t=$('text').value;if(t.trim()){sample('');open_(T.toGrid(t),'Pasted table')}else $('say').textContent='Paste a table first.'};
+const lib=()=>window.XLSX?Promise.resolve():new Promise((r,x)=>{const s=document.createElement('script');s.src='https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js';s.onload=r;s.onerror=()=>x(new Error('the Excel reader did not load'));document.head.append(s)});
+async function take(f){if(!f)return;try{sample('');$('say').textContent='Reading '+f.name;
+ const b=await f.arrayBuffer();
+ if(/\.xls[xm]?$/i.test(f.name)){await lib();const wb=XLSX.read(b,{cellDates:true});sheets=wb.SheetNames.map(n=>[n,XLSX.utils.sheet_to_json(wb.Sheets[n],{header:1,raw:false,defval:'',blankrows:true,dateNF:'yyyy-mm-dd'}).map(r=>Array.from(r,c=>c==null?'':String(c)))]).filter(s=>s[1].length);
+  if(!sheets.length)throw new Error('the workbook is empty');$('sheet').innerHTML=sheets.map((s,i)=>`<option value="${i}">${esc(s[0])}</option>`).join('');$('sheet').hidden=sheets.length<2;open_(sheets[0][1],f.name)}
+ else{let t=new TextDecoder().decode(b);if(t.includes('\uFFFD'))t=new TextDecoder('windows-1252').decode(b);if(!t.trim())throw new Error('the file is empty');open_(T.toGrid(t),f.name)}}
+ catch(e){$('say').textContent='Could not read '+f.name+': '+e.message}}
+$('file').onchange=e=>{take(e.target.files[0]);e.target.value=''};$('sheet').onchange=e=>open_(sheets[+e.target.value][1],$('name').textContent);
+addEventListener('dragover',e=>e.preventDefault());addEventListener('drop',e=>{e.preventDefault();take(e.dataTransfer.files[0])});
+$('copy').onclick=async()=>{let ok=true;try{await navigator.clipboard.writeText(JSON.stringify(J,null,2))}catch{ok=false}$('copy').textContent=ok?'Copied':'Copy blocked';setTimeout(()=>$('copy').textContent='Copy',1500)};
+$('bnote').textContent=RESULTS.note;$('sets').innerHTML=RESULTS.sets.map(s=>`<div><h3>${s.t}</h3><p>${s.d}</p>${s.b.map(([n,v])=>`<div class="b${n==='Tinysheet'?' me':''}"><span>${n}</span><i style="width:${v}%"></i><span>${s.u?v+'%':(v/100).toFixed(2)}</span></div>`).join('')}</div>`).join('');
+$('slips').innerHTML=RESULTS.slips.map(s=>`<li>${s}</li>`).join('');
+sample('Sales report');
+}</script>
+</body></html>

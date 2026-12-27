@@ -1,0 +1,132 @@
+{
+  "title": [
+    "PAYROLL REGISTER",
+    "Company: Harbor Lane Bakery",
+    "Pay period: 11/01/2025 to 11/15/2025"
+  ],
+  "tables": [
+    {
+      "header_rows": [
+        5
+      ],
+      "columns": [
+        {
+          "name": "Emp ID",
+          "type": "id"
+        },
+        {
+          "name": "Employee Name",
+          "type": "text"
+        },
+        {
+          "name": "Hire Date",
+          "type": "date",
+          "format": "YYYY-MM-DD"
+        },
+        {
+          "name": "Hours",
+          "type": "number"
+        },
+        {
+          "name": "Rate",
+          "type": "currency"
+        },
+        {
+          "name": "Gross Pay",
+          "type": "currency"
+        },
+        {
+          "name": "Direct Deposit",
+          "type": "boolean"
+        }
+      ],
+      "rows": [
+        {
+          "Emp ID": "00412",
+          "Employee Name": "Okafor, Dana",
+          "Hire Date": "2019-04-22",
+          "Hours": 80,
+          "Rate": 31.5,
+          "Gross Pay": 2520,
+          "Direct Deposit": true
+        },
+        {
+          "Emp ID": "00418",
+          "Employee Name": "Lindqvist, Per",
+          "Hire Date": "2021-09-13",
+          "Hours": 76.5,
+          "Rate": 24,
+          "Gross Pay": 1836,
+          "Direct Deposit": true
+        },
+        {
+          "Emp ID": "00431",
+          "Employee Name": "Marsh, Tamika",
+          "Hire Date": "2022-02-28",
+          "Hours": 80,
+          "Rate": 27.25,
+          "Gross Pay": 2180,
+          "Direct Deposit": false
+        },
+        {
+          "Emp ID": "00440",
+          "Employee Name": "Reyes, Joaquin",
+          "Hire Date": "2023-13-05",
+          "Hours": 64,
+          "Rate": 22,
+          "Gross Pay": 1408,
+          "Direct Deposit": true
+        },
+        {
+          "Emp ID": "00452",
+          "Employee Name": "Abbott, Wren",
+          "Hire Date": "2024-06-17",
+          "Hours": "forty",
+          "Rate": 21.5,
+          "Gross Pay": 860,
+          "Direct Deposit": true
+        }
+      ],
+      "totals": [
+        {
+          "Emp ID": "TOTAL",
+          "Hours": 300.5,
+          "Gross Pay": 8804
+        }
+      ],
+      "issues": [
+        {
+          "row": 9,
+          "column": "Hire Date",
+          "value": "2023-13-05",
+          "problem": "expected a date like YYYY-MM-DD"
+        },
+        {
+          "row": 10,
+          "column": "Hours",
+          "value": "forty",
+          "problem": "expected a number"
+        }
+      ]
+    }
+  ],
+  "notes": [
+    "* Rates exclude shift differential"
+  ],
+  "unsure_rows": [],
+  "row_labels": [
+    "title",
+    "title",
+    "title",
+    null,
+    "header",
+    "data",
+    "data",
+    "data",
+    "data",
+    "data",
+    "total",
+    null,
+    "note"
+  ]
+}

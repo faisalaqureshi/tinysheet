@@ -1,0 +1,68 @@
+{
+  "name": "tinysheet-js",
+  "version": "0.1.0",
+  "description": "Turn messy spreadsheets into clean JSON with a 133 KB model. Runs offline in Node.js and browsers.",
+  "type": "module",
+  "license": "MIT",
+  "keywords": [
+    "csv",
+    "excel",
+    "spreadsheet",
+    "json",
+    "table-extraction",
+    "data-cleaning",
+    "offline",
+    "typescript"
+  ],
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./xlsx": {
+      "types": "./dist/xlsx.d.ts",
+      "default": "./dist/xlsx.js"
+    }
+  },
+  "bin": {
+    "tinysheet-js": "dist/cli.js",
+    "tinysheet": "dist/cli.js"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE",
+    "THIRD_PARTY.md"
+  ],
+  "sideEffects": false,
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "demo": "esbuild scripts/demo-entry.ts --minify --bundle --format=iife --global-name=TinySheet --outfile=docs/tinysheet.js",
+    "test": "npm run build && node --test test/*.test.js",
+    "prepublishOnly": "npm test"
+  },
+  "peerDependencies": {
+    "read-excel-file": ">=5"
+  },
+  "peerDependenciesMeta": {
+    "read-excel-file": {
+      "optional": true
+    }
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "esbuild": "^0.28.2",
+    "read-excel-file": "^9.3.32",
+    "typescript": "^7.1.2"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/faisalaqureshi/tinysheet.git"
+  },
+  "homepage": "https://faisalaqureshi.github.io/tinysheet/"
+}

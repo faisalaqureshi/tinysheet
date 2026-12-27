@@ -1,0 +1,11 @@
+Sample log;;;;
+;;;;
+Sample;Collected;pH;Moisture;Flag
+S-101;2025-03-02;6.8;12.4%;ok
+S-102;2025-03-02;7.1;11.9%;ok
+S-103;2025-03-03;neutral;13.0%;recheck
+S-104;2025-03-04;6.5;12.2%;ok
+S-105;2025-03-05;6.9;--;ok
+Average;;6.8;12.4%;
+;;;;
+1 Moisture by oven-dry method;;;;

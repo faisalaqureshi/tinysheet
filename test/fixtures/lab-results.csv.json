@@ -1,0 +1,104 @@
+{
+  "title": [
+    "Sample log"
+  ],
+  "tables": [
+    {
+      "header_rows": [
+        3
+      ],
+      "columns": [
+        {
+          "name": "Sample",
+          "type": "text"
+        },
+        {
+          "name": "Collected",
+          "type": "date",
+          "format": "YYYY-MM-DD"
+        },
+        {
+          "name": "pH",
+          "type": "number"
+        },
+        {
+          "name": "Moisture",
+          "type": "percent"
+        },
+        {
+          "name": "Flag",
+          "type": "text"
+        }
+      ],
+      "rows": [
+        {
+          "Sample": "S-101",
+          "Collected": "2025-03-02",
+          "pH": 6.8,
+          "Moisture": 12.4,
+          "Flag": "ok"
+        },
+        {
+          "Sample": "S-102",
+          "Collected": "2025-03-02",
+          "pH": 7.1,
+          "Moisture": 11.9,
+          "Flag": "ok"
+        },
+        {
+          "Sample": "S-103",
+          "Collected": "2025-03-03",
+          "pH": "neutral",
+          "Moisture": 13,
+          "Flag": "recheck"
+        },
+        {
+          "Sample": "S-104",
+          "Collected": "2025-03-04",
+          "pH": 6.5,
+          "Moisture": 12.2,
+          "Flag": "ok"
+        },
+        {
+          "Sample": "S-105",
+          "Collected": "2025-03-05",
+          "pH": 6.9,
+          "Moisture": null,
+          "Flag": "ok"
+        }
+      ],
+      "totals": [
+        {
+          "Sample": "Average",
+          "pH": 6.8,
+          "Moisture": 12.4
+        }
+      ],
+      "issues": [
+        {
+          "row": 6,
+          "column": "pH",
+          "value": "neutral",
+          "problem": "expected a number"
+        }
+      ]
+    }
+  ],
+  "notes": [
+    "1 Moisture by oven-dry method"
+  ],
+  "unsure_rows": [],
+  "row_labels": [
+    "title",
+    null,
+    "header",
+    "data",
+    "data",
+    "data",
+    "data",
+    "data",
+    "total",
+    null,
+    "note"
+  ]
+}

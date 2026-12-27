@@ -1,0 +1,154 @@
+{
+  "title": [
+    "Northwind Outdoor Co.",
+    "Regional Sales Summary",
+    "Run date: 01/15/2026"
+  ],
+  "tables": [
+    {
+      "header_rows": [
+        5,
+        6
+      ],
+      "columns": [
+        {
+          "name": "Store",
+          "type": "text"
+        },
+        {
+          "name": "Opened",
+          "type": "date",
+          "format": "MM/DD/YYYY"
+        },
+        {
+          "name": "Q3 2025 Units",
+          "type": "integer"
+        },
+        {
+          "name": "Q3 2025 Revenue",
+          "type": "currency"
+        },
+        {
+          "name": "Q4 2025 Units",
+          "type": "integer"
+        },
+        {
+          "name": "Q4 2025 Revenue",
+          "type": "currency"
+        }
+      ],
+      "rows": [
+        {
+          "group": "East",
+          "Store": "Boston",
+          "Opened": "2018-03-14",
+          "Q3 2025 Units": 1204,
+          "Q3 2025 Revenue": 48160,
+          "Q4 2025 Units": 1390,
+          "Q4 2025 Revenue": 55600
+        },
+        {
+          "group": "East",
+          "Store": "Albany",
+          "Opened": "2020-11-02",
+          "Q3 2025 Units": 860,
+          "Q3 2025 Revenue": 34400,
+          "Q4 2025 Units": null,
+          "Q4 2025 Revenue": 36120
+        },
+        {
+          "group": "East",
+          "Store": "Hartford",
+          "Opened": "2019-06-21",
+          "Q3 2025 Units": 715,
+          "Q3 2025 Revenue": 28600,
+          "Q4 2025 Units": 742,
+          "Q4 2025 Revenue": 29680
+        },
+        {
+          "group": "West",
+          "Store": "Portland",
+          "Opened": "sometime in 2017",
+          "Q3 2025 Units": 1530,
+          "Q3 2025 Revenue": 61200,
+          "Q4 2025 Units": 1644,
+          "Q4 2025 Revenue": 65760
+        },
+        {
+          "group": "West",
+          "Store": "Boise",
+          "Opened": "2021-09-08",
+          "Q3 2025 Units": 498,
+          "Q3 2025 Revenue": 19920,
+          "Q4 2025 Units": "twelve",
+          "Q4 2025 Revenue": 21400
+        }
+      ],
+      "totals": [
+        {
+          "group": "East",
+          "Store": "Subtotal",
+          "Q3 2025 Units": 2779,
+          "Q3 2025 Revenue": 111160,
+          "Q4 2025 Units": 2132,
+          "Q4 2025 Revenue": 121400
+        },
+        {
+          "group": "West",
+          "Store": "Subtotal",
+          "Q3 2025 Units": 2028,
+          "Q3 2025 Revenue": 81120,
+          "Q4 2025 Units": 1644,
+          "Q4 2025 Revenue": 87160
+        },
+        {
+          "Store": "Grand Total",
+          "Q3 2025 Units": 4807,
+          "Q3 2025 Revenue": 192280,
+          "Q4 2025 Units": 3776,
+          "Q4 2025 Revenue": 208560
+        }
+      ],
+      "issues": [
+        {
+          "row": 13,
+          "column": "Opened",
+          "value": "sometime in 2017",
+          "problem": "expected a date like MM/DD/YYYY"
+        },
+        {
+          "row": 14,
+          "column": "Q4 2025 Units",
+          "value": "twelve",
+          "problem": "expected a number"
+        }
+      ]
+    }
+  ],
+  "notes": [
+    "Note: Albany Q4 units were not reported.",
+    "Source: point-of-sale export"
+  ],
+  "unsure_rows": [],
+  "row_labels": [
+    "title",
+    "title",
+    "title",
+    null,
+    "header",
+    "header",
+    "group",
+    "data",
+    "data",
+    "data",
+    "total",
+    "group",
+    "data",
+    "data",
+    "total",
+    "total",
+    null,
+    "note",
+    "note"
+  ]
+}

@@ -1,0 +1,12 @@
+Inventory by site,,
+,,
+Site,Item,Qty
+North,Bolts,120
+North,Nuts,340
+South,Bolts,85
+Total,,545
+,,
+Supplier,Lead time (days),Contract
+Acme,14,Yes
+Birch,21,No
+Cove,9,Yes

@@ -1,0 +1,19 @@
+Northwind Outdoor Co.,,,,,
+Regional Sales Summary,,,,,
+Run date: 01/15/2026,,,,,
+,,,,,
+,,Q3 2025,,Q4 2025,
+Store,Opened,Units,Revenue,Units,Revenue
+East,,,,,
+Boston,03/14/2018,"1,204","$48,160.00","1,390","$55,600.00"
+Albany,11/02/2020,860,"$34,400.00",n/a,"$36,120.00"
+Hartford,06/21/2019,715,"$28,600.00",742,"$29,680.00"
+Subtotal,,"2,779","$111,160.00","2,132","$121,400.00"
+West,,,,,
+Portland,sometime in 2017,"1,530","$61,200.00","1,644","$65,760.00"
+Boise,09/08/2021,498,"$19,920.00",twelve,"$21,400.00"
+Subtotal,,"2,028","$81,120.00","1,644","$87,160.00"
+Grand Total,,"4,807","$192,280.00","3,776","$208,560.00"
+,,,,,
+Note: Albany Q4 units were not reported.,,,,,
+Source: point-of-sale export,,,,,

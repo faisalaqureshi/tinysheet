@@ -1,0 +1,14 @@
+{
+ "region-survey/MIDWEST.csv": 1,
+ "region-survey/SOUTH.csv": 1,
+ "religion-survey/religion-survey-results.csv": 1,
+ "sleeping-alone-data/sleeping-alone-data.csv": 1,
+ "star-wars-survey/StarWars.csv": 1,
+ "steak-survey/steak-risk-survey.csv": 1,
+ "masculinity-survey/masculinity-survey.csv": 1,
+ "nfl-fandom/NFL_fandom_data-google_trends.csv": 1,
+ "nfl-fandom/NFL_fandom_data-surveymonkey.csv": 1,
+ "nfl-ticket-prices/jets-buyer.csv": 1,
+ "bachelorette/bachelorette.csv": 1,
+ "pew-religions/current.csv": null
+}

@@ -1,0 +1,104 @@
+{
+  "title": [
+    "Inventory by site"
+  ],
+  "tables": [
+    {
+      "header_rows": [
+        3
+      ],
+      "columns": [
+        {
+          "name": "Site",
+          "type": "text"
+        },
+        {
+          "name": "Item",
+          "type": "text"
+        },
+        {
+          "name": "Qty",
+          "type": "integer"
+        }
+      ],
+      "rows": [
+        {
+          "Site": "North",
+          "Item": "Bolts",
+          "Qty": 120
+        },
+        {
+          "Site": "North",
+          "Item": "Nuts",
+          "Qty": 340
+        },
+        {
+          "Site": "South",
+          "Item": "Bolts",
+          "Qty": 85
+        }
+      ],
+      "totals": [
+        {
+          "Site": "Total",
+          "Qty": 545
+        }
+      ],
+      "issues": []
+    },
+    {
+      "header_rows": [
+        9
+      ],
+      "columns": [
+        {
+          "name": "Supplier",
+          "type": "text"
+        },
+        {
+          "name": "Lead time (days)",
+          "type": "integer"
+        },
+        {
+          "name": "Contract",
+          "type": "boolean"
+        }
+      ],
+      "rows": [
+        {
+          "Supplier": "Acme",
+          "Lead time (days)": 14,
+          "Contract": true
+        },
+        {
+          "Supplier": "Birch",
+          "Lead time (days)": 21,
+          "Contract": false
+        },
+        {
+          "Supplier": "Cove",
+          "Lead time (days)": 9,
+          "Contract": true
+        }
+      ],
+      "totals": [],
+      "issues": []
+    }
+  ],
+  "notes": [],
+  "unsure_rows": [],
+  "row_labels": [
+    "title",
+    null,
+    "header",
+    "data",
+    "data",
+    "data",
+    "total",
+    null,
+    "header",
+    "data",
+    "data",
+    "data"
+  ]
+}

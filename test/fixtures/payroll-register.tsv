@@ -1,0 +1,13 @@
+PAYROLL REGISTER						
+Company: Harbor Lane Bakery						
+Pay period: 11/01/2025 to 11/15/2025						
+						
+Emp ID	Employee Name	Hire Date	Hours	Rate	Gross Pay	Direct Deposit
+00412	Okafor, Dana	2019-04-22	80	$31.50	$2,520.00	Yes
+00418	Lindqvist, Per	2021-09-13	76.5	$24.00	$1,836.00	Yes
+00431	Marsh, Tamika	2022-02-28	80	$27.25	$2,180.00	No
+00440	Reyes, Joaquin	2023-13-05	64	$22.00	$1,408.00	Yes
+00452	Abbott, Wren	2024-06-17	forty	$21.50	$860.00	Yes
+TOTAL			300.5		$8,804.00	
+						
+* Rates exclude shift differential						

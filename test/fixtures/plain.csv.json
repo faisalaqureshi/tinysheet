@@ -1,0 +1,87 @@
+{
+  "title": [],
+  "tables": [
+    {
+      "header_rows": [
+        1
+      ],
+      "columns": [
+        {
+          "name": "id",
+          "type": "integer"
+        },
+        {
+          "name": "name",
+          "type": "text"
+        },
+        {
+          "name": "email",
+          "type": "email"
+        },
+        {
+          "name": "signed_up",
+          "type": "date",
+          "format": "YYYY-MM-DD"
+        }
+      ],
+      "rows": [
+        {
+          "id": 1,
+          "name": "Ana",
+          "email": "ana@example.com",
+          "signed_up": "2025-01-04"
+        },
+        {
+          "id": 2,
+          "name": "Bo",
+          "email": "bo@example.com",
+          "signed_up": "2025-02-11"
+        },
+        {
+          "id": 3,
+          "name": "Cy",
+          "email": "cy@example",
+          "signed_up": "2025-02-19"
+        },
+        {
+          "id": 4,
+          "name": "Di",
+          "email": "di@example.com",
+          "signed_up": "2025-03-02"
+        },
+        {
+          "id": 5,
+          "name": "Ed",
+          "email": "ed@example.com",
+          "signed_up": "2025-03-09"
+        },
+        {
+          "id": 6,
+          "name": "Flo",
+          "email": "flo@example.com",
+          "signed_up": "2025-03-10"
+        }
+      ],
+      "totals": [],
+      "issues": [
+        {
+          "row": 4,
+          "column": "email",
+          "value": "cy@example",
+          "problem": "expected an email"
+        }
+      ]
+    }
+  ],
+  "notes": [],
+  "unsure_rows": [],
+  "row_labels": [
+    "header",
+    "data",
+    "data",
+    "data",
+    "data",
+    "data",
+    "data"
+  ]
+}

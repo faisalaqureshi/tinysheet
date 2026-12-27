@@ -1,0 +1,32 @@
+<!DOCTYPE html><meta charset="utf-8"><title>README animation</title><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600&display=swap">
+<style>*{box-sizing:border-box}body{margin:0;width:1200px;height:675px;background:#fff;color:#111;font:16px/1.4 'Hanken Grotesk',Inter,system-ui,sans-serif;overflow:hidden;display:grid;grid-template-rows:1fr 84px}
+main{min-height:0;display:grid;grid-template-columns:690px 1fr}section{padding:22px 0 0 26px;overflow:hidden}section+section{background:#efefec;border-left:1px solid #111}h2{font-size:18px;font-weight:600;margin:0 0 12px}
+table{border-collapse:collapse;font-size:15px;width:664px}td{height:28px;padding:0 9px;border-bottom:1px solid #d8d8d4;white-space:nowrap}td:first-child{width:72px;font-weight:600;font-size:14px}
+.l1{background:#ffe600;font-weight:600}.l0{font-weight:600}.l2{background:#d8d8d4;font-weight:600}.l4{background:#efefec;font-weight:600}.l5{color:#5b5b57;font-style:italic}.bad{color:#b3261e;font-weight:600;text-decoration:underline wavy;text-underline-offset:4px}
+pre{margin:0;font:14.5px/1.45 ui-monospace,'DejaVu Sans Mono',monospace}footer{background:#111;color:#fff;display:flex;align-items:center;justify-content:space-between;padding:0 26px;font-size:26px;font-weight:500}footer span+span{font-size:19px;color:#d8d8d4}</style>
+<main><section><h2>report.csv</h2><table id="t"></table></section><section><h2>JSON</h2><pre id="j"></pre></section></main><footer><span>Messy spreadsheet in, clean JSON out</span><span>133 KB model. Runs offline.</span></footer>
+<script src="../docs/tinysheet.js"></script><script>
+const T=TinySheet,src=`Northwind Outdoor Co.,,,,,
+Regional Sales Summary,,,,,
+,,,,,
+,,Q3 2025,,Q4 2025,
+Store,Opened,Units,Revenue,Units,Revenue
+East,,,,,
+Boston,03/14/2018,"1,204","$48,160.00","1,390","$55,600.00"
+Albany,11/02/2020,860,"$34,400.00",n/a,"$36,120.00"
+Hartford,06/21/2019,715,"$28,600.00",742,"$29,680.00"
+Subtotal,,"2,779","$111,160.00","2,132","$121,400.00"
+West,,,,,
+Portland,06/30/2017,"1,530","$61,200.00","1,644","$65,760.00"
+Boise,09/08/2021,498,"$19,920.00",twelve,"$21,400.00"
+Subtotal,,"2,028","$81,120.00","1,644","$87,160.00"
+Grand Total,,"4,807","$192,280.00","3,776","$208,560.00"
+,,,,,
+Source: point-of-sale export,,,,,`;
+const g=T.toGrid(src),{y}=T.label(g),J=T.convert(g,y),t=J.tables[0],bad=new Set(t.issues.map(i=>i.row+i.value));
+// excerpt of the real output: title, first record, issues
+const lines=['{','  "title": '+JSON.stringify(J.title[1])+',','  "rows": [',...[t.rows[0]].flatMap(r=>[...JSON.stringify(r,null,2).split('\n').map(l=>'    '+l).join('\n').split('\n')].map((l,i,a)=>i===a.length-1?l+',':l)),'    …','  ],','  "issues": [',...JSON.stringify(t.issues[0],null,2).split('\n').map(l=>'    '+l),'  ]','}'];
+function frame(s){const k=s<1?0:Math.min(g.length,Math.floor((s-1)/.13)),n=s<3.6?0:Math.min(lines.length,Math.floor((s-3.6)/.07));
+document.getElementById('t').innerHTML=g.map((r,i)=>{const on=i<k&&y[i]>=0;return `<tr class="${on?'l'+y[i]:''}"><td>${on?T.LABELS[y[i]]:''}</td>${y[i]===0||y[i]===5?`<td colspan="6">${r[0]}</td>`:r.map(c=>`<td class="${on&&y[i]===3&&bad.has(i+1+c)?'bad':''}">${c}</td>`).join('')}</tr>`}).join('');
+document.getElementById('j').textContent=lines.slice(0,n).join('\n')}
+frame(0)</script>
