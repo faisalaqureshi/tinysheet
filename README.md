@@ -11,7 +11,7 @@ Real spreadsheets have titles, stacked headers, subtotals and footnotes wrapped 
 ## Install
 
 ```sh
-npm install tinysheet-js
+npm install tinysheet-csv-js
 ```
 
 Written in TypeScript, with types included and no required dependencies. Needs Node.js 20+ or a modern browser. The model is inside the package, so there is nothing to download at runtime.
@@ -19,7 +19,7 @@ Written in TypeScript, with types included and no required dependencies. Needs N
 ## Use it
 
 ```ts
-import { parseText } from 'tinysheet-js';
+import { parseText } from 'tinysheet-csv-js';
 
 const { tables } = parseText(csv);
 
@@ -42,14 +42,14 @@ The type is a convenience and is not checked at runtime.
 **Rows from another library** (Google Sheets, SheetJS, a database):
 
 ```ts
-import { parseGrid } from 'tinysheet-js';
+import { parseGrid } from 'tinysheet-csv-js';
 parseGrid([['Name', 'Score'], ['Ana', 7], ['Bo', 9.5]]);
 ```
 
 **Excel**, with one optional package (`npm install read-excel-file`):
 
 ```ts
-import { parseXlsx } from 'tinysheet-js/xlsx';
+import { parseXlsx } from 'tinysheet-csv-js/xlsx';
 const sheets = await parseXlsx(await file.arrayBuffer());
 sheets[0].result.tables;
 ```
@@ -57,8 +57,8 @@ sheets[0].result.tables;
 **Command line:**
 
 ```sh
-npx tinysheet-js report.csv
-npx tinysheet-js report.csv -o report.json --explain
+npx tinysheet-csv-js report.csv
+npx tinysheet-csv-js report.csv -o report.json --explain
 ```
 
 **Python:** the same model and the same output live in [`python/`](python). It needs only numpy, plus openpyxl for Excel files.
@@ -125,7 +125,7 @@ Speed: a median of 25 ms per sheet over 1,698 sheets, in Node.js on a 2-core clo
 ## Development
 
 ```sh
-npm install
+npm install       # needed once, before npm test or npm publish
 npm test          # builds, then checks the output against the Python version
 npm run demo      # rebuilds docs/tinysheet.js for the demo page
 ```

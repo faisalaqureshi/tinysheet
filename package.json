@@ -1,5 +1,5 @@
 {
-  "name": "tinysheet-js",
+  "name": "tinysheet-csv-js",
   "version": "0.1.0",
   "description": "Turn messy spreadsheets into clean JSON with a 133 KB model. Runs offline in Node.js and browsers.",
   "type": "module",
@@ -27,7 +27,6 @@
     }
   },
   "bin": {
-    "tinysheet-js": "dist/cli.js",
     "tinysheet": "dist/cli.js"
   },
   "files": [
